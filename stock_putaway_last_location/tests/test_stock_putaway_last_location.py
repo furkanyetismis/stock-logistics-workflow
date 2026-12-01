@@ -27,7 +27,7 @@ class TestStockPutawayLastLocation(BaseCommon):
             {
                 "name": "Product A",
                 "type": "consu",
-                "categ_id": cls.env.ref("product.product_category_all").id,
+                "categ_id": cls.env.ref("product.product_category_goods").id,
                 "is_storable": True,
             }
         )
@@ -36,7 +36,7 @@ class TestStockPutawayLastLocation(BaseCommon):
                 "name": "Product A",
                 "type": "consu",
                 "tracking": "serial",
-                "categ_id": cls.env.ref("product.product_category_all").id,
+                "categ_id": cls.env.ref("product.product_category_goods").id,
                 "is_storable": True,
             }
         )
@@ -45,7 +45,7 @@ class TestStockPutawayLastLocation(BaseCommon):
                 "name": "Product A",
                 "type": "consu",
                 "tracking": "lot",
-                "categ_id": cls.env.ref("product.product_category_all").id,
+                "categ_id": cls.env.ref("product.product_category_goods").id,
                 "is_storable": True,
             }
         )
@@ -89,7 +89,7 @@ class TestStockPutawayLastLocation(BaseCommon):
 
         putaway = self.env["stock.putaway.rule"].create(
             {
-                "category_id": self.env.ref("product.product_category_all").id,
+                "category_id": self.env.ref("product.product_category_goods").id,
                 "location_in_id": self.stock_location.id,
                 "location_out_id": self.shelf_1_location.id,
             }
