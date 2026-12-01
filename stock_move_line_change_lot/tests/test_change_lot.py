@@ -17,8 +17,12 @@ class ChangeLotCase(TransactionCase):
         cls.wh = cls.env.ref("stock.warehouse0")
         cls.picking_type = cls.wh.out_type_id
         cls.picking_type.sudo().show_entire_packs = True
-        cls.shelf1 = cls.env.ref("stock.stock_location_components")
-        cls.shelf2 = cls.env.ref("stock.stock_location_14")
+        cls.shelf1 = cls.env["stock.location"].create(
+            {"name": "Shelf 1", "location_id": cls.wh.lot_stock_id.id}
+        )
+        cls.shelf2 = cls.env["stock.location"].create(
+            {"name": "Shelf 2", "location_id": cls.wh.lot_stock_id.id}
+        )
 
         cls.product_a = (
             cls.env["product.product"]

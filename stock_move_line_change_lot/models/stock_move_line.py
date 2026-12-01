@@ -135,8 +135,9 @@ class StockMoveLine(models.Model):
                     strict=False,
                 )
                 .filtered(
-                    lambda q, r=rounding, loc=location: q.location_id == loc
-                    and is_bigger(q.quantity, 0, r)
+                    lambda q, r=rounding, loc=location: (
+                        q.location_id == loc and is_bigger(q.quantity, 0, r)
+                    )
                 )
             )
             if quants:
