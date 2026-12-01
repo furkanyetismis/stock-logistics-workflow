@@ -95,7 +95,7 @@ class TestStockPickingPropagateScheduledDate(TransactionCase):
         self.assertAlmostEqual(
             self.ship.scheduled_date,
             scheduled_date,
-            msg="The `scheduled_date` of the Ship picking should be moved to next week",  # noqa
+            msg="The `scheduled_date` of the Ship picking should be moved to next week",
             delta=delta,
         )
 
@@ -130,7 +130,7 @@ class TestStockPickingPropagateScheduledDate(TransactionCase):
         self.assertAlmostEqual(
             self.ship.scheduled_date,
             propagated_date,
-            msg="the scheduled_date of the Ship picking should be moved to in 2 weeks",  # noqa
+            msg="the scheduled_date of the Ship picking should be moved to in 2 weeks",
             delta=delta,
         )
 
@@ -167,7 +167,7 @@ class TestStockPickingPropagateScheduledDate(TransactionCase):
         self.assertAlmostEqual(
             self.ship.scheduled_date,
             propagated_date,
-            msg="the scheduled_date of the Ship picking should be moved to in 2 weeks",  # noqa
+            msg="the scheduled_date of the Ship picking should be moved to in 2 weeks",
             delta=delta,
         )
 
