@@ -50,9 +50,6 @@ class StockMoveLine(models.Model):
         for line in other_lines:
             freed_quantity += line.quantity_product_uom
             to_reassign_moves |= line.move_id
-            # if we leave the package level, it will try to reserve the same
-            # one again. This will trigger the deletion of the package level
-            line.package_level_id.move_line_ids.result_package_id = False
             # unreserve qties of other lines
             line.unlink()
             if not is_lesser(freed_quantity, need, rounding):
@@ -135,8 +132,9 @@ class StockMoveLine(models.Model):
                     strict=False,
                 )
                 .filtered(
-                    lambda q, r=rounding, loc=location: q.location_id == loc
-                    and is_bigger(q.quantity, 0, r)
+                    lambda q, r=rounding, loc=location: (
+                        q.location_id == loc and is_bigger(q.quantity, 0, r)
+                    )
                 )
             )
             if quants:

@@ -17,8 +17,12 @@ class ChangeLotCase(TransactionCase):
         cls.wh = cls.env.ref("stock.warehouse0")
         cls.picking_type = cls.wh.out_type_id
         cls.picking_type.sudo().show_entire_packs = True
-        cls.shelf1 = cls.env.ref("stock.stock_location_components")
-        cls.shelf2 = cls.env.ref("stock.stock_location_14")
+        cls.shelf1 = cls.env["stock.location"].create(
+            {"name": "Shelf 1", "location_id": cls.wh.lot_stock_id.id}
+        )
+        cls.shelf2 = cls.env["stock.location"].create(
+            {"name": "Shelf 2", "location_id": cls.wh.lot_stock_id.id}
+        )
 
         cls.product_a = (
             cls.env["product.product"]
@@ -61,7 +65,7 @@ class ChangeLotCase(TransactionCase):
 
         content is a list of PackageContent
         """
-        package = self.env["stock.quant.package"].create({})
+        package = self.env["stock.package"].create({})
         for product, quantity, lot in content:
             self._update_qty_in_location(
                 location, product, quantity, package=package, lot=lot
@@ -75,7 +79,7 @@ class ChangeLotCase(TransactionCase):
         if lines is None:
             lines = [(cls.product_a, 10), (cls.product_b, 10)]
         for product, qty in lines:
-            with picking_form.move_ids_without_package.new() as move:
+            with picking_form.move_ids.new() as move:
                 move.product_id = product
                 move.product_uom_qty = qty
         for k, v in kw.items():
@@ -207,7 +211,6 @@ class ChangeLotCase(TransactionCase):
                     "lot_id": new_lot.id,
                     "quantity_product_uom": 10,
                     "package_id": False,
-                    "package_level_id": False,
                 }
             ],
         )
@@ -414,7 +417,6 @@ class ChangeLotCase(TransactionCase):
                 }
             ],
         )
-        self.assertEqual(line.package_level_id.id, False)
         # check that reservations have been updated
         self.assert_quant_reserved_qty(line, lambda: 0, package=initial_package)
         self.assert_quant_reserved_qty(
@@ -444,7 +446,6 @@ class ChangeLotCase(TransactionCase):
                 }
             ],
         )
-        self.assertEqual(line.package_level_id.id, False)
         # check that reservations have been updated
         self.assert_quant_reserved_qty(line, lambda: 0, lot=initial_lot)
         self.assert_quant_reserved_qty(
