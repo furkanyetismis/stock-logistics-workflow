@@ -27,7 +27,7 @@ class TestStockPutawayLastLocation(BaseCommon):
             {
                 "name": "Product A",
                 "type": "consu",
-                "categ_id": cls.env.ref("product.product_category_all").id,
+                "categ_id": cls.env.ref("product.product_category_goods").id,
                 "is_storable": True,
             }
         )
@@ -36,7 +36,7 @@ class TestStockPutawayLastLocation(BaseCommon):
                 "name": "Product A",
                 "type": "consu",
                 "tracking": "serial",
-                "categ_id": cls.env.ref("product.product_category_all").id,
+                "categ_id": cls.env.ref("product.product_category_goods").id,
                 "is_storable": True,
             }
         )
@@ -45,7 +45,7 @@ class TestStockPutawayLastLocation(BaseCommon):
                 "name": "Product A",
                 "type": "consu",
                 "tracking": "lot",
-                "categ_id": cls.env.ref("product.product_category_all").id,
+                "categ_id": cls.env.ref("product.product_category_goods").id,
                 "is_storable": True,
             }
         )
@@ -72,7 +72,6 @@ class TestStockPutawayLastLocation(BaseCommon):
         )
         cls.previous_move = cls.env["stock.move"].create(
             {
-                "name": "Previous Move",
                 "location_id": cls.supplier_location.id,
                 "location_dest_id": cls.shelf_2_location.id,
                 "product_id": cls.product.id,
@@ -89,7 +88,7 @@ class TestStockPutawayLastLocation(BaseCommon):
 
         putaway = self.env["stock.putaway.rule"].create(
             {
-                "category_id": self.env.ref("product.product_category_all").id,
+                "category_id": self.env.ref("product.product_category_goods").id,
                 "location_in_id": self.stock_location.id,
                 "location_out_id": self.shelf_1_location.id,
             }
@@ -98,7 +97,6 @@ class TestStockPutawayLastLocation(BaseCommon):
 
         move = self.env["stock.move"].create(
             {
-                "name": "Test Putaway",
                 "location_id": self.supplier_location.id,
                 "location_dest_id": self.stock_location.id,
                 "product_id": self.product.id,
@@ -120,7 +118,6 @@ class TestStockPutawayLastLocation(BaseCommon):
 
         move = self.env["stock.move"].create(
             {
-                "name": "Test Putaway",
                 "location_id": self.supplier_location.id,
                 "location_dest_id": self.stock_location.id,
                 "product_id": self.product.id,
@@ -138,7 +135,6 @@ class TestStockPutawayLastLocation(BaseCommon):
         self.assertEqual(self.previous_move.state, "done")
         move = self.env["stock.move"].create(
             {
-                "name": "Test Putaway",
                 "location_id": self.supplier_location.id,
                 "location_dest_id": self.stock_location.id,
                 "product_id": self.product.id,
@@ -168,7 +164,6 @@ class TestStockPutawayLastLocation(BaseCommon):
 
         move = self.env["stock.move"].create(
             {
-                "name": "Test Putaway",
                 "location_id": self.supplier_location.id,
                 "location_dest_id": self.stock_location.id,
                 "product_id": self.product.id,
@@ -186,7 +181,6 @@ class TestStockPutawayLastLocation(BaseCommon):
 
         previous_previous_move = self.env["stock.move"].create(
             {
-                "name": "Previous Move",
                 "location_id": self.supplier_location.id,
                 "location_dest_id": self.shelf_3_location.id,
                 "product_id": self.product.id,
@@ -207,7 +201,6 @@ class TestStockPutawayLastLocation(BaseCommon):
 
         move = self.env["stock.move"].create(
             {
-                "name": "Test Putaway",
                 "location_id": self.supplier_location.id,
                 "location_dest_id": self.stock_location.id,
                 "product_id": self.product.id,
@@ -227,7 +220,6 @@ class TestStockPutawayLastLocation(BaseCommon):
 
         move = self.env["stock.move"].create(
             {
-                "name": "Test Putaway",
                 "location_id": self.supplier_location.id,
                 "location_dest_id": self.stock_location.id,
                 "product_id": self.product.id,
