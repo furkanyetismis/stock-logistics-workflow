@@ -14,7 +14,9 @@ class TestStockMoveForcedLot(BaseCommon):
         cls.StockMove = cls.env["stock.move"]
         cls.warehouse = cls.env.ref("stock.warehouse0")
         cls.location1 = cls.env.ref("stock.stock_location_stock")
-        cls.location2 = cls.env.ref("stock.stock_location_components")
+        cls.location2 = cls.env["stock.location"].create(
+            {"name": "Shelf 2", "location_id": cls.location1.id}
+        )
         cls.picking_type = cls.env.ref("stock.picking_type_internal")
         cls.partner = cls.env["res.partner"].create({"name": "Partner"})
         route_auto = cls.env["stock.route"].create({"name": "Auto Create Group"})
