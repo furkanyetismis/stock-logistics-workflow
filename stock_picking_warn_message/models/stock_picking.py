@@ -3,7 +3,16 @@
 
 from odoo import api, fields, models
 
-from odoo.addons.base.models.res_partner import WARNING_HELP, WARNING_MESSAGE
+WARNING_MESSAGE = [
+    ("no-message", "No Message"),
+    ("warning", "Warning"),
+    ("block", "Blocking Message"),
+]
+WARNING_HELP = (
+    'Selecting the "Warning" option will notify user with the message, '
+    'Selecting "Blocking Message" will throw an exception with the message '
+    "and block the flow. The Message has to be written in the next field."
+)
 
 
 class StockPicking(models.Model):
